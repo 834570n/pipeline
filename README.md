@@ -59,7 +59,9 @@ Settings for `pages.yml`: `node`, `build` (`npm run build`), `output` (`dist`).
 
 Public repositories run free. All private ones together get 2,000 minutes a month on GitHub's free plan, and GitHub cannot stop a merge with failing checks there: wait for the green tick yourself.
 
-For a private project with slow tests, let `checks.sh` run the quick ones, and run the slow ones on your own computer or in Claude's before pushing.
+Once the free minutes are used up, GitHub starts nothing for private projects until the next billing month, and each try shows as a failure after a few seconds. **Billing & plans** in your GitHub settings shows what is left. Until then, run the checks on your own computer or let Claude run them.
+
+For a private project with slow tests, let `checks.sh` run the quick ones, and run all of them on your own computer or in Claude's before pushing.
 
 ## A false alarm about a secret
 
