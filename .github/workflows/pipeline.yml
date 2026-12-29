@@ -1,0 +1,19 @@
+name: Pipeline
+# The pipeline tests itself, on the small project in test-project.
+on:
+  pull_request:
+  push: {branches: [main]}
+concurrency:
+  group: pipeline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  node:
+    uses: ./.github/workflows/check.yml
+    with: {node: '24', folder: test-project, script: checks.sh}
+  python:
+    uses: ./.github/workflows/check.yml
+    with: {python: '3.13', folder: test-project, script: checks-python.sh}
