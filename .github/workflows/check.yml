@@ -14,7 +14,7 @@ permissions:
   actions: read
   pull-requests: read
 jobs:
-  # One job on purpose: a private repository pays for every started minute of every job.
+  # One job on purpose: a private repository pays for the time, and every extra job has to set up again.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout }}
