@@ -1,0 +1,26 @@
+name: Pipeline
+on:
+  pull_request:
+  push: {branches: [main]}
+  workflow_dispatch:
+# A new push to a pull request stops the run for the code it replaces.
+concurrency:
+  group: pipeline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  check:
+    uses: 834570n/pipeline/.github/workflows/check.yml@main
+    with:
+      node: '24' # delete if the project has no Node
+      # python: '3.13'
+      # browsers: chromium
+  # Only for a website on GitHub Pages.
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request'
+    permissions: {contents: read, pages: write, id-token: write}
+    uses: 834570n/pipeline/.github/workflows/pages.yml@main
